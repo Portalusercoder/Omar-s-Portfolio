@@ -59,11 +59,17 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </div>
       </div>
-      {project.screens.length > 1 ? (
+      {project.screens.length ? (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {project.screens.slice(1).map((src) => (
-            <li key={src} className="relative aspect-[16/10] overflow-hidden bg-black/20">
-              <Image src={publicPath(src)} alt="" fill sizes="50vw" className="object-cover" />
+          {project.screens.map((src) => (
+            <li key={src} className="relative aspect-[16/10] overflow-hidden bg-[#111111]">
+              <Image
+                src={publicPath(src)}
+                alt=""
+                fill
+                sizes="50vw"
+                className="object-cover object-center"
+              />
             </li>
           ))}
         </ul>

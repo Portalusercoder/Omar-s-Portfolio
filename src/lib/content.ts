@@ -152,9 +152,8 @@ export const projects: Project[] = [
       "Put the ask in one hard orange square. No more hunting for the letter.",
     ],
     screens: [
-      "/work/efficiency-center.jpg",
-      "/work/quiet-ledger.svg",
-      "/work/bayt.svg",
+      "/work/efficiency-center-mixxup.jpg",
+      "/work/efficiency-center-nymph.jpg",
     ],
     featured: true,
   },
