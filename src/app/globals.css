@@ -68,6 +68,42 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Custom cursors. Files live in ./cursors so Next bundles them with the
+   correct basePath on GitHub Pages. */
+html {
+  cursor: url("./cursors/pointer.png") 0 0, auto;
+  cursor: image-set(
+      url("./cursors/pointer.png") 1x,
+      url("./cursors/pointer@2x.png") 2x
+    )
+    0 0,
+    auto;
+}
+
+a,
+button,
+summary,
+label[for],
+select,
+[role="button"],
+[role="link"],
+input[type="submit"],
+input[type="button"] {
+  cursor: url("./cursors/hand.png") 5 0, pointer;
+  cursor: image-set(url("./cursors/hand.png") 1x, url("./cursors/hand@2x.png") 2x) 5 0,
+    pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: inherit;
+}
+
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+textarea {
+  cursor: text;
+}
+
 :focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;

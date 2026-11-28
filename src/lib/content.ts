@@ -137,8 +137,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "efficiency-center",
-    title: "Efficiency Center",
+    slug: "promotion-efficiency",
+    title: "Promotion Efficiency",
     tags: ["Web Design", "UI Design", "Art Direction"],
     year: "2026",
     role: "Main website",
@@ -158,13 +158,13 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "quiet-ledger",
-    title: "Quiet Ledger",
+    slug: "efficiency-center",
+    title: "Efficiency Center",
     tags: ["UX Research", "UI Design", "Prototyping"],
     year: "2025",
     role: "Product design",
     timeline: "12 weeks",
-    cover: "/work/quiet-ledger.svg",
+    cover: "/work/efficiency-center-cover.jpg",
     problem:
       "A savings product that explained itself in charts nobody wanted to read. People opened it, blinked, and left.",
     process: [
@@ -172,7 +172,10 @@ export const projects: Project[] = [
       "Threw out the dashboard-first model. Built around one next action.",
       "Prototyped the empty state as the real product, not a leftover.",
     ],
-    screens: ["/work/quiet-ledger.svg", "/work/bayt.svg", "/work/noor.svg"],
+    screens: [
+      "/work/efficiency-center-life.jpg",
+      "/work/efficiency-center-reviews.jpg",
+    ],
     featured: true,
   },
   {
