@@ -3,9 +3,11 @@ import { SignatureIntro } from "@/components/home/SignatureIntro";
 
 export default function Home() {
   return (
-    <main className="absolute inset-0 flex flex-col py-8 md:py-12">
+    <main className="absolute inset-0 flex flex-col overflow-hidden">
       <SignatureIntro />
-      <LiquidPortrait />
+      <div className="intro-reveal flex min-h-0 flex-1 flex-col">
+        <LiquidPortrait />
+      </div>
     </main>
   );
 }

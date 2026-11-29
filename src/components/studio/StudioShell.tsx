@@ -1,37 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
-import { projects, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import { openMail } from "@/lib/utils";
-
-const label = "text-[11px] uppercase tracking-[0.16em] text-[#ffffff]/70";
-const strong = "text-[#ffffff]";
-
-function clockLabel() {
-  const time = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Riyadh",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(new Date());
-  return `${time} AST`;
-}
+import { SiteHeader } from "./SiteHeader";
+import { usePageExit } from "./usePageExit";
 
 export function StudioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [now, setNow] = useState("");
   const titleId = useId();
-  const latest = projects[0];
-
-  useEffect(() => {
-    const tick = () => setNow(clockLabel());
-    tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
-  }, []);
+  usePageExit();
 
   useEffect(() => {
     if (!open) return;
@@ -49,62 +29,19 @@ export function StudioShell({ children }: { children: ReactNode }) {
 
   const onHome = pathname === "/";
   const onWork = pathname.startsWith("/work");
-  const navClass = (active: boolean) =>
-    `inline-flex min-h-11 items-center text-[12px] uppercase tracking-[0.16em] ${
-      active ? "font-medium text-[#ffffff]" : "text-[#ffffff]/55 hover:text-[#ffffff]"
-    }`;
+  const onAbout = pathname.startsWith("/about");
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-[#000000] text-[#ffffff] [font-family:var(--font-outfit),system-ui,sans-serif]">
-      <header className="flex flex-col gap-3 px-5 py-5 md:grid md:grid-cols-4 md:items-center md:gap-6 md:px-8 md:py-6">
-        <p className={label}>
-          Name / <span className={strong}>{site.name}</span>
-        </p>
-        <p className={`${label} md:text-center`}>
-          Occupation / <span className={strong}>UI/UX designer</span>
-        </p>
-        <p className={`${label} md:text-center`}>
-          Location / <span className={strong}>Khobar, Saudi Arabia</span>
-        </p>
-        <nav className="flex items-center justify-end gap-4 md:gap-6" aria-label="Portfolio">
-          <Link href="/" className={navClass(onHome)} aria-current={onHome ? "page" : undefined}>
-            Home
-          </Link>
-          <Link href="/work" className={navClass(onWork)} aria-current={onWork ? "page" : undefined}>
-            My work
-          </Link>
-          <button type="button" className={navClass(open)} onClick={() => setOpen(true)}>
-            Contact
-          </button>
-        </nav>
-      </header>
+      <SiteHeader
+        onHome={onHome}
+        onWork={onWork}
+        onAbout={onAbout}
+        contactOpen={open}
+        onContact={() => setOpen(true)}
+      />
 
-      <div className="flex flex-1 flex-col">{children}</div>
-
-      <footer className="grid grid-cols-2 gap-x-6 gap-y-3 px-5 py-6 md:grid-cols-4 md:items-end md:px-8 md:py-7">
-        <p className="text-lg font-medium uppercase tracking-[0.04em] md:text-[1.65rem]">
-          Portfolio / 2026
-        </p>
-        <p className={`${label} md:text-center`}>
-          Latest project /{" "}
-          {latest ? (
-            <Link
-              href={`/work/${latest.slug}`}
-              className="underline decoration-[#ffffff]/40 underline-offset-4 hover:decoration-[#ffffff]"
-            >
-              {latest.title}
-            </Link>
-          ) : (
-            "—"
-          )}
-        </p>
-        <p className={`${label} md:text-center`}>
-          Status / <span className={strong}>Open for work</span>
-        </p>
-        <p className={`${label} text-right`}>
-          Local time / <span className={strong}>{now || "—"}</span>
-        </p>
-      </footer>
+      <div className={`flex flex-1 flex-col ${onHome ? "" : "pt-8 md:pt-10"}`}>{children}</div>
 
       {open && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-8">

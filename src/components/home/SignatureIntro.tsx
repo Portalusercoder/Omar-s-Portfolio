@@ -15,9 +15,10 @@ import { publicPath } from "@/lib/utils";
  * to them, so the ink follows the pen path stroke by stroke.
  */
 
-const DRAW_MS = 3600;
-const HOLD_MS = 450;
-const FADE_MS = 800;
+const DRAW_MS = 2000;
+const HOLD_MS = 300;
+/** Length of the black lifting off. The page rises in on the same clock. */
+const FADE_MS = 1000;
 
 /** True once the intro has played, so client-side navigation back home skips it. */
 let played = false;
@@ -37,8 +38,20 @@ export function SignatureIntro() {
 
   useEffect(() => {
     if (phase !== "fading") return;
-    const id = window.setTimeout(() => setPhase("done"), FADE_MS + 80);
+    const id = window.setTimeout(() => setPhase("done"), FADE_MS + 60);
     return () => window.clearTimeout(id);
+  }, [phase]);
+
+  // Tell the page (via CSS, see globals.css) whether the intro is playing,
+  // so the page content can rise in as the black lifts instead of sitting
+  // fully visible underneath it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (phase === "drawing") root.dataset.intro = "playing";
+    else if (phase === "fading") root.dataset.intro = "leaving";
+    return () => {
+      delete root.dataset.intro;
+    };
   }, [phase]);
 
   useEffect(() => {
@@ -210,11 +223,25 @@ export function SignatureIntro() {
   return (
     <div
       aria-hidden
-      className={`intro-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black transition-opacity duration-[800ms] ease-out ${
+      className={`intro-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black ease-[cubic-bezier(0.33,0,0.2,1)] transition-opacity duration-[1000ms] ${
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <canvas ref={canvasRef} className="aspect-[2/1] w-[min(88vw,900px,140vh)]" />
+      {/* The ink dissolves a beat before the black lifts, so nothing is cut off. */}
+      <canvas
+        ref={canvasRef}
+        className={`aspect-[2/1] w-[min(94vw,900px,140vh)] transition-opacity duration-[700ms] ease-in-out ${
+          phase === "fading" ? "opacity-0" : "opacity-100"
+        }`}
+      />
+      {/* Phones and small tablets only: this site is built for a big screen. */}
+      <p
+        className={`absolute inset-x-0 bottom-0 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[11px] uppercase tracking-[0.22em] text-[#ffffff]/50 transition-opacity duration-[700ms] ease-in-out [font-family:var(--font-chakra),var(--font-outfit),system-ui,sans-serif] lg:hidden ${
+          phase === "fading" ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        Best viewed on desktop
+      </p>
     </div>
   );
 }

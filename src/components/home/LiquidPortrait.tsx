@@ -6,11 +6,15 @@ import { publicPath } from "@/lib/utils";
 
 /**
  * The regular photo sits in front. A blob of "liquid" follows the pointer and
- * cuts a hole through it, revealing the chrome portrait behind.
+ * cuts a hole through it, revealing the robe portrait behind.
  *
  * The blob is a chain of soft circles that chase each other with different
  * lag. They are summed into a field on a small canvas, then thresholded, so
  * neighbouring circles fuse together like metaballs.
+ *
+ * On touch screens there is no hover, so the liquid drives itself: it swipes
+ * across the photo in smooth curved strokes, mostly over the face. A finger
+ * takes over while it is down and the wandering resumes where it lifted.
  */
 
 const BLOBS = [
@@ -58,6 +62,67 @@ export function LiquidPortrait() {
     let grow = 0;
     const pointer = { x: 0, y: 0 };
     const blobs: Blob[] = BLOBS.map(() => ({ x: 0, y: 0 }));
+
+    // Touch screens: wander on our own (unless the user prefers reduced motion).
+    const touchQuery = window.matchMedia("(pointer: coarse) and (hover: none)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let auto = false;
+    let manual = false; // a finger (or cursor) is driving
+    const swipe = { x0: 0, y0: 0, cx: 0, cy: 0, x1: 0, y1: 0, t0: 0, dur: 1 };
+
+    function nextSwipe(time: number) {
+      swipe.x0 = pointer.x;
+      swipe.y0 = pointer.y;
+      // Two thirds of the strokes land on the face band, the rest roam the photo.
+      const onFace = Math.random() < 0.65;
+      swipe.x1 = W * (onFace ? 0.22 + Math.random() * 0.56 : 0.08 + Math.random() * 0.84);
+      swipe.y1 = H * (onFace ? 0.14 + Math.random() * 0.32 : 0.08 + Math.random() * 0.84);
+      const dx = swipe.x1 - swipe.x0;
+      const dy = swipe.y1 - swipe.y0;
+      const len = Math.hypot(dx, dy) || 1;
+      // Bend each stroke into an arc so it reads as a swipe, not a straight slide.
+      const bend = (Math.random() - 0.5) * 0.8 * len;
+      swipe.cx = (swipe.x0 + swipe.x1) / 2 - (dy / len) * bend;
+      swipe.cy = (swipe.y0 + swipe.y1) / 2 + (dx / len) * bend;
+      swipe.dur = 650 + Math.random() * 600 + len * 0.9;
+      swipe.t0 = time + Math.random() * 160; // tiny breath between strokes
+    }
+
+    function stepAuto(time: number) {
+      if (W <= 0 || H <= 0) return;
+      if (!swipe.t0) nextSwipe(time);
+      const p = (time - swipe.t0) / swipe.dur;
+      if (p < 0) return;
+      if (p >= 1) {
+        pointer.x = swipe.x1;
+        pointer.y = swipe.y1;
+        nextSwipe(time);
+        return;
+      }
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const u = 1 - e;
+      pointer.x = u * u * swipe.x0 + 2 * u * e * swipe.cx + e * e * swipe.x1;
+      pointer.y = u * u * swipe.y0 + 2 * u * e * swipe.cy + e * e * swipe.y1;
+    }
+
+    function syncAuto() {
+      auto = touchQuery.matches && !motionQuery.matches;
+      if (auto && !manual) {
+        if (grow < 0.02) {
+          pointer.x = W * 0.5;
+          pointer.y = H * 0.3;
+          blobs.forEach((blob) => {
+            blob.x = pointer.x;
+            blob.y = pointer.y;
+          });
+        }
+        swipe.t0 = 0;
+        active = true;
+      } else if (!auto && !manual) {
+        active = false;
+      }
+      wake();
+    }
 
     function resize() {
       const rect = wrap!.getBoundingClientRect();
@@ -122,6 +187,10 @@ export function LiquidPortrait() {
 
     function tick(time: number) {
       raf = 0;
+      if (auto && !manual) {
+        active = true;
+        stepAuto(time);
+      }
       grow += ((active ? 1 : 0) - grow) * (active ? 0.14 : 0.09);
       if (!active && grow < 0.01) grow = 0;
 
@@ -149,12 +218,19 @@ export function LiquidPortrait() {
           blob.y = pointer.y;
         });
       }
+      manual = true;
       active = true;
       wake();
     }
 
     function leave() {
-      active = false;
+      manual = false;
+      if (auto) {
+        swipe.t0 = 0; // carry on wandering from where the finger lifted
+        active = true;
+      } else {
+        active = false;
+      }
       wake();
     }
 
@@ -163,6 +239,9 @@ export function LiquidPortrait() {
     }
 
     resize();
+    syncAuto();
+    touchQuery.addEventListener("change", syncAuto);
+    motionQuery.addEventListener("change", syncAuto);
     const observer = new ResizeObserver(resize);
     observer.observe(wrap);
     wrap.addEventListener("pointerenter", move);
@@ -175,6 +254,8 @@ export function LiquidPortrait() {
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
+      touchQuery.removeEventListener("change", syncAuto);
+      motionQuery.removeEventListener("change", syncAuto);
       wrap.removeEventListener("pointerenter", move);
       wrap.removeEventListener("pointermove", move);
       wrap.removeEventListener("pointerdown", move);
@@ -198,7 +279,7 @@ export function LiquidPortrait() {
       {/* Source for the canvas only; never shown directly. */}
       <Image
         ref={backRef}
-        src={publicPath("/omar-portrait-chrome-2x.jpg")}
+        src={publicPath("/omar-portrait-chrome4-2x.jpg")}
         alt=""
         aria-hidden
         fill

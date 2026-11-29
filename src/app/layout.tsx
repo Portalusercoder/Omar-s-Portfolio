@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Outfit, Playfair_Display } from "next/font/google";
+import { Chakra_Petch, Newsreader, Outfit, Playfair_Display, Unbounded } from "next/font/google";
 import { StudioShell } from "@/components/studio/StudioShell";
 import "./globals.css";
 
@@ -21,6 +21,20 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["800"],
+  variable: "--font-unbounded",
+  display: "swap",
+});
+
+const chakra = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-chakra",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://omarkhuddose.com"),
   title: {
@@ -34,13 +48,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#000000",
   colorScheme: "dark",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${newsreader.variable} ${outfit.variable} bg-[#000000] antialiased`}
+      className={`${playfair.variable} ${newsreader.variable} ${outfit.variable} ${unbounded.variable} ${chakra.variable} bg-[#000000] antialiased`}
     >
       <body className="studio bg-[#000000] font-sans text-[#ffffff]">
         <a

@@ -80,6 +80,43 @@ button {
   animation: intro-failsafe 0.6s 10s forwards;
 }
 
+/* Page change: the current page dissolves before the next one fades in
+   (see components/studio/usePageExit.ts and app/template.tsx). */
+html[data-leaving] #content {
+  opacity: 0;
+  transition: opacity 450ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* The portrait rises in as the intro's black lifts (see SignatureIntro.tsx).
+   Before the intro starts, or if the script never runs, it is simply
+   visible. Only this wrapper is affected, never the intro overlay itself. */
+.intro-reveal {
+  transition:
+    opacity 1000ms cubic-bezier(0.33, 0, 0.2, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-intro="playing"] .intro-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: none;
+  /* Failsafe: if the intro never finishes, show the page anyway. */
+  animation: intro-content-failsafe 0.01s 10.5s forwards;
+}
+
+html[data-intro="leaving"] .intro-reveal {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+@keyframes intro-content-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Custom cursors. Files live in ./cursors so Next bundles them with the
    correct basePath on GitHub Pages. */
 html {
@@ -176,4 +213,14 @@ textarea {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 0.9;
+}
+
+/* Touch: no grey tap flash, and no double-tap-to-zoom delay on controls. */
+a,
+button,
+summary,
+[role="button"],
+[role="link"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
