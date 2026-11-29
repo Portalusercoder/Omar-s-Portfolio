@@ -68,6 +68,18 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* If the intro script never runs, don't leave the page hidden behind it. */
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.intro-overlay {
+  animation: intro-failsafe 0.6s 10s forwards;
+}
+
 /* Custom cursors. Files live in ./cursors so Next bundles them with the
    correct basePath on GitHub Pages. */
 html {
