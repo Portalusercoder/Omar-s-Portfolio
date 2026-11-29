@@ -61,7 +61,7 @@ export function StudioShell({ children }: { children: ReactNode }) {
           Name / <span className={strong}>{site.name}</span>
         </p>
         <p className={`${label} md:text-center`}>
-          Occupation / <span className={strong}>Graphic designer</span>
+          Occupation / <span className={strong}>UI/UX designer</span>
         </p>
         <p className={`${label} md:text-center`}>
           Location / <span className={strong}>Khobar, Saudi Arabia</span>
