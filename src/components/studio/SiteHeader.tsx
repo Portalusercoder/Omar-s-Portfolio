@@ -54,8 +54,7 @@ type Props = {
   onHome: boolean;
   onWork: boolean;
   onAbout: boolean;
-  contactOpen: boolean;
-  onContact: () => void;
+  onContact: boolean;
 };
 
 /**
@@ -63,7 +62,7 @@ type Props = {
  * it floats over the full-bleed photo (and ignores the pointer between its
  * controls so the liquid reveal still works underneath it).
  */
-export function SiteHeader({ onHome, onWork, onAbout, contactOpen, onContact }: Props) {
+export function SiteHeader({ onHome, onWork, onAbout, onContact }: Props) {
   const link = (active: boolean) =>
     `inline-flex min-h-10 items-center whitespace-nowrap md:min-h-7 text-[11px] uppercase tracking-[0.14em] max-[360px]:text-[10px] max-[360px]:tracking-[0.1em] transition-colors ${
       active ? "text-[#ffffff]" : "text-[#ffffff]/75 hover:text-[#ffffff]"
@@ -141,10 +140,14 @@ export function SiteHeader({ onHome, onWork, onAbout, contactOpen, onContact }: 
             {marker(onAbout)}
             About me
           </Link>
-          <button type="button" className={link(contactOpen)} onClick={onContact}>
-            {marker(contactOpen)}
+          <Link
+            href="/contact"
+            className={link(onContact)}
+            aria-current={onContact ? "page" : undefined}
+          >
+            {marker(onContact)}
             Contact
-          </button>
+          </Link>
         </nav>
 
         <ul className="pointer-events-auto hidden items-center md:flex">
