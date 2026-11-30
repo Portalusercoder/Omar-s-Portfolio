@@ -2,11 +2,63 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import {
+  clearHandoff,
+  COVER_EASE,
+  COVER_IN_MS,
+  peekHandoff,
+  setHandoff,
+  slugOf,
+} from "@/lib/coverTransition";
 
 /** How long the current page takes to dissolve before the next one loads. */
 const EXIT_MS = 450;
 
 let fallback = 0;
+
+const fullScreen = { left: "0px", top: "0px", width: "100vw", height: "100dvh" };
+
+/**
+ * Lays a copy of a cover image over the page and grows it to fill the screen.
+ * Returns a function that pins it there once the animation is done.
+ */
+function growCover(cover: HTMLElement, slug: string) {
+  const img = cover.querySelector("img");
+  if (!img) return null;
+  const rect = cover.getBoundingClientRect();
+  const start = {
+    left: `${rect.left}px`,
+    top: `${rect.top}px`,
+    width: `${rect.width}px`,
+    height: `${rect.height}px`,
+  };
+
+  const el = document.createElement("div");
+  Object.assign(el.style, start, {
+    position: "fixed",
+    overflow: "hidden",
+    zIndex: "100",
+    background: "#111111",
+    pointerEvents: "none",
+  });
+  const copy = document.createElement("img");
+  copy.src = img.currentSrc || img.src;
+  copy.alt = "";
+  Object.assign(copy.style, { display: "block", width: "100%", height: "100%", objectFit: "cover" });
+  el.append(copy);
+  document.body.append(el);
+  setHandoff({ el, slug });
+
+  const anim = el.animate([start, fullScreen], {
+    duration: COVER_IN_MS,
+    easing: COVER_EASE,
+    fill: "forwards",
+  });
+  return () => {
+    Object.assign(el.style, fullScreen);
+    anim.cancel();
+  };
+}
 
 /**
  * Fades the current page out before a client-side navigation. Internal link
@@ -20,6 +72,8 @@ export function usePageExit() {
   useEffect(() => {
     window.clearTimeout(fallback);
     delete document.documentElement.dataset.leaving;
+    // A cover copy only belongs to the project it was opened for.
+    if (peekHandoff()?.slug !== slugOf(pathname)) clearHandoff();
   }, [pathname]);
 
   useEffect(() => {
@@ -44,13 +98,21 @@ export function usePageExit() {
       if (root.dataset.leaving) return;
       root.dataset.leaving = "true";
 
+      // A work cover grows to fill the screen first, as if stepping into the project.
+      const cover = anchor.querySelector<HTMLElement>("[data-cover]");
+      const grow = cover ? growCover(cover, slugOf(url.pathname)) : null;
+
       exitTimer = window.setTimeout(() => {
+        grow?.();
         replaying = true;
         anchor.click();
         replaying = false;
         // If the navigation never lands, don't leave the page blank.
-        fallback = window.setTimeout(() => delete root.dataset.leaving, 3000);
-      }, EXIT_MS);
+        fallback = window.setTimeout(() => {
+          delete root.dataset.leaving;
+          clearHandoff();
+        }, 3000);
+      }, cover ? COVER_IN_MS : EXIT_MS);
     };
 
     window.addEventListener("click", onClick, true);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CoverHero } from "@/components/studio/CoverHero";
 import { getProject, projects } from "@/lib/content";
 import { publicPath } from "@/lib/utils";
 
@@ -33,9 +34,11 @@ export default async function CaseStudyPage({ params }: Props) {
         All work
       </Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.35fr_0.8fr] lg:items-start">
-        <div className="relative aspect-[16/10] overflow-hidden bg-black/20">
-          <Image src={publicPath(project.cover)} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" priority />
-        </div>
+        <CoverHero
+          slug={project.slug}
+          src={publicPath(project.cover)}
+          sizes="(min-width: 1024px) 60vw, 100vw"
+        />
         <div>
           <p className="text-[11px] uppercase tracking-[0.16em] text-[#ffffff]/50">{project.year}</p>
           <h1 className="mt-3 text-4xl font-medium uppercase leading-[0.95] tracking-[-0.03em] md:text-6xl">
