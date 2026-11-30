@@ -152,7 +152,7 @@ export const projects: Project[] = [
       "Put the ask in one hard orange square. No more hunting for the letter.",
     ],
     screens: [
-      "/work/efficiency-center-mixxup.jpg",
+      "/work/promotion-efficiency-hero.jpg",
       "/work/efficiency-center-nymph.jpg",
     ],
     featured: true,
@@ -179,13 +179,13 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "bayt",
-    title: "Bayt",
+    slug: "deets-website",
+    title: "Deets Website",
     tags: ["Design Systems", "UI Design"],
     year: "2025",
     role: "Systems and interface",
     timeline: "16 weeks",
-    cover: "/work/bayt.svg",
+    cover: "/work/deets-website-cover.jpg",
     problem:
       "Three teams, three greys, and a housing product that felt rented from someone else’s kit.",
     process: [
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       "Shipped the system inside a live listing flow, not a museum file.",
       "Left the next team a set of rules they could actually hold.",
     ],
-    screens: ["/work/bayt.svg", "/work/quiet-ledger.svg", "/work/diwan.svg"],
+    screens: ["/work/deets-website-card.jpg", "/work/deets-website-pricing.jpg"],
     featured: true,
   },
   {
@@ -266,6 +266,27 @@ export const projects: Project[] = [
       "Kept checkout short enough to finish while standing.",
     ],
     screens: ["/work/souq.svg", "/work/diwan.svg", "/work/quiet-ledger.svg"],
+    featured: false,
+  },
+  {
+    slug: "syrian-cloud-computing",
+    title: "Syrian Cloud Computing",
+    tags: ["Cloud Infrastructure", "Web Design"],
+    year: "2026",
+    role: "Website design",
+    timeline: "To confirm",
+    cover: "/work/syrian-cloud-computing-cover.jpg",
+    problem:
+      "A cloud company with six services and a local audience needed a website that explained all of them without becoming a catalogue.",
+    process: [
+      "Opened with one clear promise before any service was named.",
+      "Set the six service tracks as a numbered grid, one icon and one short paragraph each.",
+      "Kept a dark, quiet palette and one warm accent for the calls to action.",
+    ],
+    screens: [
+      "/work/syrian-cloud-computing-services.png",
+      "/work/syrian-cloud-computing-cta.jpg",
+    ],
     featured: false,
   },
 ];

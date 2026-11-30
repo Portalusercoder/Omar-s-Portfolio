@@ -57,7 +57,7 @@ export function AboutVoices() {
   return (
     <main
       data-voice={voice}
-      className="group/about relative flex flex-1 flex-col overflow-x-clip px-5 pb-10 md:px-8 lg:pb-8 [--frame-h:clamp(26rem,calc(100dvh-17rem),52rem)]"
+      className="group/about relative flex flex-1 flex-col overflow-x-clip px-5 pb-10 md:px-8 lg:pb-8 [--frame-h:clamp(26rem,calc(100dvh-17.75rem),52rem)]"
     >
       {/* Grain: fades in with KAZARI. */}
       <div
@@ -96,26 +96,13 @@ export function AboutVoices() {
           <div className="max-w-[24rem] lg:max-w-none">
             <fieldset className="flex justify-center">
               <legend className="sr-only">Voice</legend>
-              {/* A recessed track with a raised knob. The kanji are the only labels. */}
-              <div className="voice-track relative h-10 w-24 rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#ffffff]">
-                <span aria-hidden lang="ja" className="voice-glyph left-1">
-                  間
-                </span>
-                <span aria-hidden lang="ja" className="voice-glyph right-1">
-                  飾
-                </span>
+              <div className="voice-pill relative grid h-12 w-[17.5rem] grid-cols-2 rounded-full bg-[#ececec] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#ffffff]">
+                {/* The sliding knob: black for MA, red for KAZARI. */}
                 <span
                   aria-hidden
-                  className="voice-knob absolute left-1 top-1 size-8 rounded-full transition-transform duration-[650ms] ease-[cubic-bezier(0.5,1.25,0.4,1)] group-data-[voice=kazari]/about:translate-x-[3.5rem] motion-reduce:transition-none"
-                >
-                  <span lang="ja" className="voice-face voice-face-ma">
-                    間
-                  </span>
-                  <span lang="ja" className="voice-face voice-face-kazari">
-                    飾
-                  </span>
-                </span>
-                <label className="absolute inset-y-0 left-0 z-10 w-1/2 cursor-pointer rounded-l-full">
+                  className="voice-knob absolute inset-y-1 left-1 right-[calc(50%+0.25rem)] rounded-full bg-[#111111] transition-[left,right,background-color] duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[voice=kazari]/about:left-[calc(50%+0.25rem)] group-data-[voice=kazari]/about:right-1 group-data-[voice=kazari]/about:bg-[#B3120E] motion-reduce:transition-none"
+                />
+                <label className="relative z-10 flex cursor-pointer items-center justify-center rounded-full">
                   <input
                     type="radio"
                     name="voice"
@@ -124,9 +111,12 @@ export function AboutVoices() {
                     onChange={() => writeVoice("ma")}
                     className="sr-only"
                   />
-                  <span className="sr-only">Ma, the minimal voice</span>
+                  <span className="voice-label text-white group-data-[voice=kazari]/about:text-[#111111] transition-colors duration-[600ms] motion-reduce:transition-none">
+                    Minimal <span lang="ja">間</span>
+                    <sup className="voice-num">01</sup>
+                  </span>
                 </label>
-                <label className="absolute inset-y-0 right-0 z-10 w-1/2 cursor-pointer rounded-r-full">
+                <label className="relative z-10 flex cursor-pointer items-center justify-center rounded-full">
                   <input
                     type="radio"
                     name="voice"
@@ -135,7 +125,10 @@ export function AboutVoices() {
                     onChange={() => writeVoice("kazari")}
                     className="sr-only"
                   />
-                  <span className="sr-only">Kazari, the maximal voice</span>
+                  <span className="voice-label text-[#111111] group-data-[voice=kazari]/about:text-white transition-colors duration-[600ms] motion-reduce:transition-none">
+                    Maximal <span lang="ja">飾</span>
+                    <sup className="voice-num">02</sup>
+                  </span>
                 </label>
               </div>
             </fieldset>
