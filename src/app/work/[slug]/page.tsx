@@ -65,7 +65,7 @@ export default async function CaseStudyPage({ params }: Props) {
       {project.screens.length ? (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {project.screens.map((src) => (
-            <li key={src} className="relative aspect-[16/10] overflow-hidden bg-[#111111]">
+            <li key={src} className="relative aspect-video overflow-hidden bg-[#111111]">
               <Image
                 src={publicPath(src)}
                 alt=""

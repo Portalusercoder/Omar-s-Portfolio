@@ -58,9 +58,8 @@ type Props = {
 };
 
 /**
- * No box, just the content: links left, social icons right. On the home page
- * it floats over the full-bleed photo (and ignores the pointer between its
- * controls so the liquid reveal still works underneath it).
+ * On home: page links sit at the top centre over the 16:9 portrait, social
+ * icons at the bottom centre. Elsewhere: links left, socials right.
  */
 export function SiteHeader({ onHome, onWork, onAbout, onContact }: Props) {
   const link = (active: boolean) =>
@@ -71,100 +70,116 @@ export function SiteHeader({ onHome, onWork, onAbout, onContact }: Props) {
   const marker = (active: boolean) =>
     active ? <span aria-hidden className="mr-2 inline-block size-[5px] bg-[#880105]" /> : null;
 
-  return (
-    <header
-      className={`z-30 [font-family:var(--font-chakra),var(--font-outfit),system-ui,sans-serif] [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] ${
-        onHome ? "pointer-events-none absolute inset-x-0 top-0" : "relative"
-      }`}
+  const nav = (
+    <nav
+      aria-label="Portfolio"
+      className="pointer-events-auto flex items-center gap-5 max-[360px]:gap-3 md:gap-7"
     >
-      <div className="flex items-center justify-between gap-4 pb-3 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] md:py-4 md:pl-[max(2rem,env(safe-area-inset-left))] md:pr-[max(2rem,env(safe-area-inset-right))]">
-        <nav
-          aria-label="Portfolio"
-          className="pointer-events-auto flex items-center gap-5 max-[360px]:gap-3 max-md:mx-auto md:gap-7"
+      <Link href="/" className={link(onHome)} aria-current={onHome ? "page" : undefined}>
+        {marker(onHome)}
+        Home
+      </Link>
+
+      <div className="group relative">
+        <Link
+          href="/work"
+          className={`${link(onWork)} gap-1.5`}
+          aria-current={onWork ? "page" : undefined}
         >
-          <Link href="/" className={link(onHome)} aria-current={onHome ? "page" : undefined}>
-            {marker(onHome)}
-            Home
-          </Link>
-
-          <div className="group relative">
-            <Link
-              href="/work"
-              className={`${link(onWork)} gap-1.5`}
-              aria-current={onWork ? "page" : undefined}
-            >
-              <span className="inline-flex items-center">
-                {marker(onWork)}
-                My work
-              </span>
-              <svg
-                aria-hidden
-                width="9"
-                height="9"
-                viewBox="0 0 10 10"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                className="hidden transition-transform group-focus-within:rotate-180 group-hover:rotate-180 md:block"
-              >
-                <path d="M1.5 3.5 5 7l3.5-3.5" />
-              </svg>
-            </Link>
-            <div className="absolute left-0 top-full hidden pt-1.5 md:group-focus-within:block md:group-hover:block">
-              <ul className="min-w-56 border border-[#ffffff]/15 bg-[#161616]/45 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl backdrop-saturate-150">
-                <li>
-                  <Link
-                    href="/work"
-                    onClick={(event) => event.currentTarget.blur()}
-                    className="block px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#ffffff]/60 hover:text-[#ffffff]"
-                  >
-                    All work
-                  </Link>
-                </li>
-                {projects.map((project) => (
-                  <li key={project.slug}>
-                    <Link
-                      href={`/work/${project.slug}`}
-                      onClick={(event) => event.currentTarget.blur()}
-                      className="block px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#ffffff]/60 hover:text-[#ffffff]"
-                    >
-                      {project.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <Link href="/about" className={link(onAbout)} aria-current={onAbout ? "page" : undefined}>
-            {marker(onAbout)}
-            About me
-          </Link>
-          <Link
-            href="/contact"
-            className={link(onContact)}
-            aria-current={onContact ? "page" : undefined}
+          <span className="inline-flex items-center">
+            {marker(onWork)}
+            My work
+          </span>
+          <svg
+            aria-hidden
+            width="9"
+            height="9"
+            viewBox="0 0 10 10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="hidden transition-transform group-focus-within:rotate-180 group-hover:rotate-180 md:block"
           >
-            {marker(onContact)}
-            Contact
-          </Link>
-        </nav>
-
-        <ul className="pointer-events-auto hidden items-center md:flex">
-          {site.socials.map((social) => (
-            <li key={social.href}>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="inline-flex size-7 items-center justify-center text-[#ffffff]/85 transition-colors hover:text-[#ffffff]"
+            <path d="M1.5 3.5 5 7l3.5-3.5" />
+          </svg>
+        </Link>
+        <div className="absolute left-1/2 top-full hidden -translate-x-1/2 pt-1.5 md:group-focus-within:block md:group-hover:block">
+          <ul className="min-w-56 border border-[#ffffff]/15 bg-[#161616]/45 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl backdrop-saturate-150">
+            <li>
+              <Link
+                href="/work"
+                onClick={(event) => event.currentTarget.blur()}
+                className="block px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#ffffff]/60 hover:text-[#ffffff]"
               >
-                {socialIcons[social.label] ?? social.label}
-              </a>
+                All work
+              </Link>
             </li>
-          ))}
-        </ul>
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={`/work/${project.slug}`}
+                  onClick={(event) => event.currentTarget.blur()}
+                  className="block px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#ffffff]/60 hover:text-[#ffffff]"
+                >
+                  {project.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <Link href="/about" className={link(onAbout)} aria-current={onAbout ? "page" : undefined}>
+        {marker(onAbout)}
+        About me
+      </Link>
+      <Link
+        href="/contact"
+        className={link(onContact)}
+        aria-current={onContact ? "page" : undefined}
+      >
+        {marker(onContact)}
+        Contact
+      </Link>
+    </nav>
+  );
+
+  const socials = (
+    <ul className="pointer-events-auto flex items-center">
+      {site.socials.map((social) => (
+        <li key={social.href}>
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={social.label}
+            className="inline-flex size-10 items-center justify-center text-[#ffffff]/85 transition-colors hover:text-[#ffffff] md:size-7"
+          >
+            {socialIcons[social.label] ?? social.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  if (onHome) {
+    return (
+      <header className="pointer-events-none absolute inset-0 z-30 [font-family:var(--font-chakra),var(--font-outfit),system-ui,sans-serif] [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
+        <div className="absolute inset-x-0 top-0 flex justify-center px-[max(1.25rem,env(safe-area-inset-left))] pt-[max(0.75rem,env(safe-area-inset-top))] md:pt-4">
+          {nav}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex justify-center pb-[max(1rem,env(safe-area-inset-bottom))] md:pb-5">
+          {socials}
+        </div>
+      </header>
+    );
+  }
+
+  return (
+    <header className="relative z-30 [font-family:var(--font-chakra),var(--font-outfit),system-ui,sans-serif] [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
+      <div className="flex items-center justify-between gap-4 pb-3 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] md:py-4 md:pl-[max(2rem,env(safe-area-inset-left))] md:pr-[max(2rem,env(safe-area-inset-right))]">
+        <div className="max-md:mx-auto">{nav}</div>
+        <div className="hidden md:block">{socials}</div>
       </div>
     </header>
   );

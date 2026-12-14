@@ -267,7 +267,10 @@ export function LiquidPortrait() {
   }, []);
 
   return (
-    <div ref={wrapRef} className="relative min-h-0 w-full flex-1 touch-none overflow-hidden">
+    <div
+      ref={wrapRef}
+      className="relative aspect-[2.2/1] w-full max-w-[min(100%,calc(100dvh*2.2/1))] touch-none overflow-hidden"
+    >
       <Image
         src={publicPath("/omar-portrait-2x.jpg")}
         alt="Omar"
@@ -279,7 +282,7 @@ export function LiquidPortrait() {
       {/* Source for the canvas only; never shown directly. */}
       <Image
         ref={backRef}
-        src={publicPath("/omar-portrait-chrome4-2x.jpg")}
+        src={publicPath("/omar-portrait-chrome5-2x.jpg")}
         alt=""
         aria-hidden
         fill

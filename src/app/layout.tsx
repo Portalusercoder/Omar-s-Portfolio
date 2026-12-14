@@ -36,7 +36,7 @@ const chakra = Chakra_Petch({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://omarkhuddose.com"),
+  metadataBase: new URL("https://omarkhuddose.site"),
   title: {
     default: "Omar",
     template: "%s — Omar",

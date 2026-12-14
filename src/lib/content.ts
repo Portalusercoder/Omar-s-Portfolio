@@ -143,7 +143,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Main website",
     timeline: "10 weeks",
-    cover: "/work/efficiency-center.jpg",
+    cover: "/work/promotion-efficiency-main.jpg",
     problem:
       "The studio’s work was quieter than the site that held it. Objects sat in still rooms. The website talked like a brochure and the photographs had to shout over it.",
     process: [
@@ -152,8 +152,8 @@ export const projects: Project[] = [
       "Put the ask in one hard orange square. No more hunting for the letter.",
     ],
     screens: [
-      "/work/promotion-efficiency-hero.jpg",
-      "/work/efficiency-center-nymph.jpg",
+      "/work/promotion-efficiency-work.jpg",
+      "/work/promotion-efficiency-list.jpg",
     ],
     featured: true,
   },
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     year: "2025",
     role: "Systems and interface",
     timeline: "16 weeks",
-    cover: "/work/deets-website-cover.jpg",
+    cover: "/work/deets-website-main.jpg",
     problem:
       "Three teams, three greys, and a housing product that felt rented from someone else’s kit.",
     process: [
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       "Shipped the system inside a live listing flow, not a museum file.",
       "Left the next team a set of rules they could actually hold.",
     ],
-    screens: ["/work/deets-website-card.jpg", "/work/deets-website-pricing.jpg"],
+    screens: ["/work/deets-website-pricing-footer.jpg", "/work/deets-website-showcase.jpg"],
     featured: true,
   },
   {

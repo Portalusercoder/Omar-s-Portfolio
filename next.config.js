@@ -1,7 +1,18 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
 const repository = process.env.GITHUB_REPOSITORY ?? "";
 const repoName = repository.split("/")[1] ?? "";
+
+// With a custom domain (public/CNAME) the site lives at the domain root, so it
+// needs no path prefix. Without one, GitHub Pages serves it under /<repo>.
+const customDomain = fs.existsSync(path.join(__dirname, "public", "CNAME"));
+
 const basePath =
-  process.env.GITHUB_ACTIONS === "true" && repoName && !repoName.endsWith(".github.io")
+  !customDomain &&
+  process.env.GITHUB_ACTIONS === "true" &&
+  repoName &&
+  !repoName.endsWith(".github.io")
     ? `/${repoName}`
     : "";
 
