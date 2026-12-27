@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { projects, site } from "@/lib/content";
+import { site } from "@/lib/content";
 
 const icon = {
   width: 16,
@@ -55,13 +55,14 @@ type Props = {
   onWork: boolean;
   onAbout: boolean;
   onContact: boolean;
+  projects: { slug: string; title: string }[];
 };
 
 /**
  * On home: page links sit at the top centre over the 16:9 portrait, social
  * icons at the bottom centre. Elsewhere: links left, socials right.
  */
-export function SiteHeader({ onHome, onWork, onAbout, onContact }: Props) {
+export function SiteHeader({ onHome, onWork, onAbout, onContact, projects }: Props) {
   const link = (active: boolean) =>
     `inline-flex min-h-10 items-center whitespace-nowrap md:min-h-7 text-[11px] uppercase tracking-[0.14em] max-[360px]:text-[10px] max-[360px]:tracking-[0.1em] transition-colors ${
       active ? "text-[#ffffff]" : "text-[#ffffff]/75 hover:text-[#ffffff]"
