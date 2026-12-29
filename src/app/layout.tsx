@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Newsreader, Outfit, Playfair_Display, Unbounded } from "next/font/google";
 import { StudioShell } from "@/components/studio/StudioShell";
-import { getProjects } from "@/sanity/projects";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -52,10 +51,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const projects = await getProjects();
-  const navProjects = projects.map(({ slug, title }) => ({ slug, title }));
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -68,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <StudioShell projects={navProjects}>
+        <StudioShell>
           <div id="content" className="relative flex flex-1 flex-col">
             {children}
           </div>

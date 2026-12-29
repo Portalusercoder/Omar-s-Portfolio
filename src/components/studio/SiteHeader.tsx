@@ -55,14 +55,13 @@ type Props = {
   onWork: boolean;
   onAbout: boolean;
   onContact: boolean;
-  projects: { slug: string; title: string }[];
 };
 
 /**
  * On home: page links sit at the top centre over the 16:9 portrait, social
  * icons at the bottom centre. Elsewhere: links left, socials right.
  */
-export function SiteHeader({ onHome, onWork, onAbout, onContact, projects }: Props) {
+export function SiteHeader({ onHome, onWork, onAbout, onContact }: Props) {
   const link = (active: boolean) =>
     `inline-flex min-h-10 items-center whitespace-nowrap md:min-h-7 text-[11px] uppercase tracking-[0.14em] max-[360px]:text-[10px] max-[360px]:tracking-[0.1em] transition-colors ${
       active ? "text-[#ffffff]" : "text-[#ffffff]/75 hover:text-[#ffffff]"
@@ -80,56 +79,10 @@ export function SiteHeader({ onHome, onWork, onAbout, onContact, projects }: Pro
         {marker(onHome)}
         Home
       </Link>
-
-      <div className="group relative">
-        <Link
-          href="/work"
-          className={`${link(onWork)} gap-1.5`}
-          aria-current={onWork ? "page" : undefined}
-        >
-          <span className="inline-flex items-center">
-            {marker(onWork)}
-            My work
-          </span>
-          <svg
-            aria-hidden
-            width="9"
-            height="9"
-            viewBox="0 0 10 10"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="hidden transition-transform group-focus-within:rotate-180 group-hover:rotate-180 md:block"
-          >
-            <path d="M1.5 3.5 5 7l3.5-3.5" />
-          </svg>
-        </Link>
-        <div className="absolute left-1/2 top-full hidden -translate-x-1/2 pt-1.5 md:group-focus-within:block md:group-hover:block">
-          <ul className="min-w-56 border border-[#ffffff]/15 bg-[#161616]/45 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl backdrop-saturate-150">
-            <li>
-              <Link
-                href="/work"
-                onClick={(event) => event.currentTarget.blur()}
-                className="block px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#ffffff]/60 hover:text-[#ffffff]"
-              >
-                All work
-              </Link>
-            </li>
-            {projects.map((project) => (
-              <li key={project.slug}>
-                <Link
-                  href={`/work/${project.slug}`}
-                  onClick={(event) => event.currentTarget.blur()}
-                  className="block px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-[#ffffff]/60 hover:text-[#ffffff]"
-                >
-                  {project.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
+      <Link href="/work" className={link(onWork)} aria-current={onWork ? "page" : undefined}>
+        {marker(onWork)}
+        My work
+      </Link>
       <Link href="/about" className={link(onAbout)} aria-current={onAbout ? "page" : undefined}>
         {marker(onAbout)}
         About me

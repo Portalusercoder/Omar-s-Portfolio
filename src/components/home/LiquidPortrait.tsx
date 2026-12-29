@@ -269,7 +269,7 @@ export function LiquidPortrait() {
   return (
     <div
       ref={wrapRef}
-      className="relative aspect-[2.2/1] w-full max-w-[min(100%,calc(100dvh*2.2/1))] touch-none overflow-hidden"
+      className="relative aspect-[5/4] h-[min(62dvh,calc(100vw*4/5))] w-[min(100vw,calc(62dvh*5/4))] touch-none overflow-hidden md:aspect-[2.2/1] md:h-auto md:w-full md:max-w-[min(100%,calc(100dvh*2.2/1))]"
     >
       <Image
         src={publicPath("/omar-portrait-2x.jpg")}

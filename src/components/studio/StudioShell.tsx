@@ -5,13 +5,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { usePageExit } from "./usePageExit";
 
-export function StudioShell({
-  children,
-  projects,
-}: {
-  children: ReactNode;
-  projects: { slug: string; title: string }[];
-}) {
+export function StudioShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   usePageExit();
 
@@ -27,7 +21,6 @@ export function StudioShell({
         onWork={onWork}
         onAbout={onAbout}
         onContact={onContact}
-        projects={projects}
       />
 
       <div className={`flex flex-1 flex-col ${onHome ? "" : "pt-8 md:pt-10"}`}>{children}</div>
