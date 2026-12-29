@@ -4,8 +4,10 @@ import { useState } from "react";
 import { site } from "@/lib/content";
 import { PillButton } from "@/components/ui/PillButton";
 
-// The site is a static export, so FormSubmit relays submissions to the inbox.
-const endpoint = `https://formsubmit.co/ajax/${site.email}`;
+// The site is a static export, so Web3Forms relays submissions to the inbox.
+const endpoint = "https://api.web3forms.com/submit";
+// Public form ID, intended for client-side code.
+const formId = "beadc06b-2f0c-42ed-8ebf-51f8c7569b32";
 
 const label = "block text-[11px] uppercase tracking-[0.24em] text-[#ffffff]/45";
 const field =
@@ -40,21 +42,19 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          access_key: formId,
+          subject: `Inquiry from ${name.trim()}`,
+          from_name: "omarkhuddose.site",
           name: name.trim(),
           email: email.trim(),
           ...(company.trim() && { company: company.trim() }),
           ...(projectType.trim() && { "project type": projectType.trim() }),
           message: message.trim(),
-          _replyto: email.trim(),
-          _subject: `Inquiry from ${name.trim()}`,
-          _template: "table",
-          _captcha: "false",
         }),
         signal: AbortSignal.timeout(30000),
       });
-      const result = (await response.json()) as { success?: string | boolean };
-      // FormSubmit reports refusals as HTTP 200 with success: "false".
-      if (!response.ok || String(result.success) !== "true") {
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || result.success !== true) {
         throw new Error("Submission was not accepted");
       }
       setStatus("success");
