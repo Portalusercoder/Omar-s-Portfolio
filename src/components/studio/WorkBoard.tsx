@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import type { Project } from "@/lib/content";
-import { publicPath } from "@/lib/utils";
+import { CoverMedia } from "./CoverMedia";
 
 const FILTERS = ["All work", "Product", "Brand", "Web", "Motion"] as const;
 
@@ -87,13 +86,11 @@ function CoverStrip({ projects }: { projects: Project[] }) {
         >
           <Link href={`/work/${project.slug}`} draggable={false} className="group block">
             <div data-cover className="relative aspect-[4/3] overflow-hidden bg-[#111111]">
-              <Image
-                src={publicPath(project.cover)}
-                alt=""
-                fill
+              <CoverMedia
+                src={project.cover}
+                video={project.coverVideo}
                 draggable={false}
                 sizes="(min-width: 1024px) 24rem, (min-width: 640px) 21rem, 14rem"
-                className="object-cover"
               />
             </div>
             <p className="mt-2 flex items-baseline gap-2 text-[11px] uppercase tracking-[0.12em]">

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
+import { CoverMedia } from "./CoverMedia";
 import {
   clearHandoff,
   COVER_EASE,
@@ -20,7 +20,17 @@ const frame = (r: { left: number; top: number; width: number; height: number }) 
  * The case study's hero image. When the visitor came from a work cover, the
  * full-screen copy of that cover shrinks into this spot; otherwise it just shows.
  */
-export function CoverHero({ slug, src, sizes }: { slug: string; src: string; sizes: string }) {
+export function CoverHero({
+  slug,
+  src,
+  video,
+  sizes,
+}: {
+  slug: string;
+  src: string;
+  video?: string;
+  sizes: string;
+}) {
   const box = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -45,9 +55,15 @@ export function CoverHero({ slug, src, sizes }: { slug: string; src: string; siz
 
     const run = async () => {
       const img = hero.querySelector("img");
+      const clip = hero.querySelector("video");
       if (img && !img.complete) {
         await new Promise<void>((resolve) => {
           img.addEventListener("load", () => resolve(), { once: true });
+          window.setTimeout(resolve, 900);
+        });
+      } else if (!img && clip && clip.readyState < 2) {
+        await new Promise<void>((resolve) => {
+          clip.addEventListener("loadeddata", () => resolve(), { once: true });
           window.setTimeout(resolve, 900);
         });
       }
@@ -76,7 +92,7 @@ export function CoverHero({ slug, src, sizes }: { slug: string; src: string; siz
 
   return (
     <div ref={box} className="relative aspect-[16/10] overflow-hidden bg-black/20">
-      <Image src={src} alt="" fill sizes={sizes} className="object-cover" priority />
+      <CoverMedia src={src} video={video} sizes={sizes} priority />
     </div>
   );
 }

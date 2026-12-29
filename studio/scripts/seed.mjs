@@ -145,7 +145,7 @@ for (const [index, project] of projects.entries()) {
     year: project.year,
     role: project.role,
     timeline: project.timeline,
-    cover,
+    cover: [{ ...cover, _key: "cover" }],
     problem: project.problem,
     process: project.process,
     screens,

@@ -40,6 +40,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <CoverHero
           slug={project.slug}
           src={publicPath(project.cover)}
+          video={project.coverVideo ? publicPath(project.coverVideo) : undefined}
           sizes="(min-width: 1024px) 60vw, 100vw"
         />
         <div>

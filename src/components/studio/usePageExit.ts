@@ -24,7 +24,8 @@ const fullScreen = { left: "0px", top: "0px", width: "100vw", height: "100dvh" }
  */
 function growCover(cover: HTMLElement, slug: string) {
   const img = cover.querySelector("img");
-  if (!img) return null;
+  const video = cover.querySelector("video");
+  if (!img && !video) return null;
   const rect = cover.getBoundingClientRect();
   const start = {
     left: `${rect.left}px`,
@@ -41,11 +42,22 @@ function growCover(cover: HTMLElement, slug: string) {
     background: "#111111",
     pointerEvents: "none",
   });
-  const copy = document.createElement("img");
-  copy.src = img.currentSrc || img.src;
-  copy.alt = "";
-  Object.assign(copy.style, { display: "block", width: "100%", height: "100%", objectFit: "cover" });
-  el.append(copy);
+  if (img) {
+    const copy = document.createElement("img");
+    copy.src = img.currentSrc || img.src;
+    copy.alt = "";
+    Object.assign(copy.style, { display: "block", width: "100%", height: "100%", objectFit: "cover" });
+    el.append(copy);
+  } else if (video) {
+    const copy = document.createElement("video");
+    copy.src = video.currentSrc || video.src;
+    copy.muted = true;
+    copy.playsInline = true;
+    copy.autoplay = true;
+    copy.loop = true;
+    Object.assign(copy.style, { display: "block", width: "100%", height: "100%", objectFit: "cover" });
+    el.append(copy);
+  }
   document.body.append(el);
   setHandoff({ el, slug });
 

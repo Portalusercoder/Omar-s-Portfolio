@@ -8,7 +8,9 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(order asc,
   year,
   role,
   timeline,
-  "cover": cover.asset->url,
+  "cover": coalesce(cover.asset->url, cover[0].asset->url),
+  "coverMime": coalesce(cover.asset->mimeType, cover[0].asset->mimeType),
+  "coverVideo": coverVideo.asset->url,
   problem,
   process,
   "screens": screens[].asset->url,
@@ -23,14 +25,21 @@ type SanityProject = {
   role?: string | null;
   timeline?: string | null;
   cover?: string | null;
+  coverMime?: string | null;
+  coverVideo?: string | null;
   problem?: string | null;
   process?: string[] | null;
   screens?: (string | null)[] | null;
   featured?: boolean | null;
 };
 
+function isVideo(url: string, mime?: string | null) {
+  return Boolean(mime?.startsWith("video/")) || /\.(mp4|webm|mov)(\?|$)/i.test(url);
+}
+
 function toProject(doc: SanityProject): Project | null {
   if (!doc.slug || !doc.title || !doc.cover || !doc.year) return null;
+  const coverIsVideo = isVideo(doc.cover, doc.coverMime);
   return {
     slug: doc.slug,
     title: doc.title,
@@ -39,6 +48,7 @@ function toProject(doc: SanityProject): Project | null {
     role: doc.role ?? "",
     timeline: doc.timeline ?? "",
     cover: doc.cover,
+    coverVideo: doc.coverVideo ?? (coverIsVideo ? doc.cover : undefined),
     problem: doc.problem ?? "",
     process: doc.process ?? [],
     screens: (doc.screens ?? []).filter((src): src is string => Boolean(src)),

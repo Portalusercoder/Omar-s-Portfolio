@@ -129,6 +129,7 @@ export type Project = {
   role: string;
   timeline: string;
   cover: string;
+  coverVideo?: string;
   problem: string;
   process: string[];
   screens: string[];
@@ -216,6 +217,25 @@ export const projects: Project[] = [
       "/work/syrian-cloud-computing-cta.jpg",
     ],
     featured: false,
+  },
+  {
+    slug: "naqsh-holdings",
+    title: "Naqsh Holdings",
+    tags: ["Web Design", "UI Direction", "Art Direction"],
+    year: "2026",
+    role: "Main website",
+    timeline: "1 Week",
+    cover: "/work/naqsh-holding-cover.jpg",
+    coverVideo: "/work/naqsh-holding-cover.mp4",
+    problem:
+      "A holding company with several businesses needed one site that could introduce Naqsh and still leave room for each company to speak.",
+    process: [
+      "Opened with the Naqsh mark, then the line about lasting impact.",
+      "Gave the group companies a quiet row instead of a catalogue of logos.",
+      "Kept selected work and news in the same warm paper palette as the rest of the site.",
+    ],
+    screens: ["/work/naqsh-holding-essence.jpg", "/work/naqsh-holding-news.jpg"],
+    featured: true,
   },
 ];
 

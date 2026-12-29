@@ -51,9 +51,21 @@ export const project = defineType({
     defineField({
       name: "cover",
       title: "Cover",
-      type: "image",
-      options: { hotspot: true },
-      validation: (rule) => rule.required(),
+      type: "array",
+      of: [
+        defineArrayMember({
+          title: "Photo",
+          type: "image",
+          options: { hotspot: true },
+        }),
+        defineArrayMember({
+          title: "Video",
+          type: "file",
+          options: { accept: "video/mp4,video/webm,video/quicktime,video/*" },
+        }),
+      ],
+      description: "Add one photo or one video. A video plays as the cover on the work page and the project page.",
+      validation: (rule) => rule.required().min(1).max(1),
     }),
     defineField({
       name: "problem",
@@ -88,6 +100,19 @@ export const project = defineType({
     },
   ],
   preview: {
-    select: { title: "title", subtitle: "year", media: "cover" },
+    select: { title: "title", subtitle: "year", media: "cover.0", legacy: "cover" },
+    prepare({
+      title,
+      subtitle,
+      media,
+      legacy,
+    }: {
+      title?: string;
+      subtitle?: string;
+      media?: unknown;
+      legacy?: unknown;
+    }) {
+      return { title, subtitle, media: media ?? legacy };
+    },
   },
 });
