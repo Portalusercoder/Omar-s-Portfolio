@@ -11,7 +11,7 @@ export const site = {
   city: "Khobar, Saudi Arabia",
   based: "Based in Khobar, Saudi Arabia",
   designing: "Designing for everyone",
-  email: "hello@omarkhuddose.com",
+  email: "hello@omarkhuddose.site",
   coffee: "Drop by for a coffee",
   intro:
     "I turn your “I have a vague idea” into an interface people can’t stop using.",
