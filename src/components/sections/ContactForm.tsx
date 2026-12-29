@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/lib/content";
 import { PillButton } from "@/components/ui/PillButton";
 
@@ -21,6 +22,25 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const reduceMotion = useReducedMotion();
+  const sentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status !== "success") return;
+    // Keep keyboard and screen reader focus where the form was.
+    sentRef.current?.focus({ preventScroll: true });
+    sentRef.current?.scrollIntoView({ block: "nearest" });
+  }, [status]);
+
+  const reset = () => {
+    setName("");
+    setEmail("");
+    setCompany("");
+    setProjectType("");
+    setMessage("");
+    setError("");
+    setStatus("idle");
+  };
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -65,10 +85,42 @@ export function ContactForm() {
   };
 
   if (status === "success") {
+    const ease = [0.22, 1, 0.36, 1] as const;
     return (
-      <p className="text-[15px] leading-[1.8] text-[#ffffff]/70" role="status">
-        Sent. I&apos;ll reply to {email.trim()}.
-      </p>
+      <div ref={sentRef} tabIndex={-1} className="max-w-md outline-none">
+        <motion.div
+          aria-hidden
+          className="h-px origin-left bg-[#ffffff]/25"
+          initial={reduceMotion ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.8, ease }}
+        />
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease }}
+        >
+          <div role="status">
+            <p className="mt-8 flex items-center text-[11px] uppercase tracking-[0.24em] text-[#ffffff]/60">
+              <span aria-hidden className="mr-3 inline-block size-[5px] shrink-0 bg-[#880105]" />
+              Note received
+            </p>
+            <h2 className="mt-4 break-words text-[1.25rem] font-medium uppercase leading-[1.2] tracking-[0.05em] md:text-[1.6rem]">
+              Thank you, {name.trim().split(/\s+/)[0]}
+            </h2>
+            <p className="mt-4 text-[15px] font-light leading-[1.8] text-[#ffffff]/60">
+              I&apos;ll read it carefully and get back to you at{" "}
+              <span className="font-normal [overflow-wrap:anywhere] text-[#ffffff]">{email.trim()}</span>.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
+            <PillButton href="/work">See my work</PillButton>
+            <PillButton onClick={reset} className="text-[#ffffff]/60">
+              Write another note
+            </PillButton>
+          </div>
+        </motion.div>
+      </div>
     );
   }
 

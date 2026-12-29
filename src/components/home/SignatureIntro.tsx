@@ -234,14 +234,6 @@ export function SignatureIntro() {
           phase === "fading" ? "opacity-0" : "opacity-100"
         }`}
       />
-      {/* Phones and small tablets only: this site is built for a big screen. */}
-      <p
-        className={`absolute inset-x-0 bottom-0 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[11px] uppercase tracking-[0.22em] text-[#ffffff]/50 transition-opacity duration-[700ms] ease-in-out [font-family:var(--font-chakra),var(--font-outfit),system-ui,sans-serif] lg:hidden ${
-          phase === "fading" ? "opacity-0" : "opacity-100"
-        }`}
-      >
-        Best viewed on desktop
-      </p>
     </div>
   );
 }
